@@ -35,7 +35,7 @@ function buildQuery(params: Record<string, unknown>): string {
 // copy. Filter before pagination so counts, detail pages and discovery agree.
 const publishedStory = {
   publishedAt: { $notNull: true },
-  excerpt: { $notContainsi: "This is an excerpt for " },
+  excerpt: { $notContainsi: "This is an excerpt for ", $ne: "This is test post." },
 };
 
 const ARTICLE_POPULATE = {
@@ -240,6 +240,7 @@ export async function getCategories(): Promise<StrapiResponse<Category>> {
     },
     sort: ["sortOrder:asc"],
     filters: {
+      articles: publishedStory,
       name: { $notContainsi: "test" },
       slug: { $notContainsi: "test" },
     },
@@ -276,6 +277,7 @@ export const getCategoryBySlug = cache(async function getCategoryBySlug(
 /** All category slugs — used by generateStaticParams */
 export async function getAllCategorySlugs(): Promise<string[]> {
   const query = buildQuery({
+    filters: { articles: publishedStory },
     fields: ["slug"],
     pagination: { pageSize: 100 },
   });
@@ -312,6 +314,7 @@ export const getAuthorBySlug = cache(async function getAuthorBySlug(
 /** All author slugs — used by generateStaticParams */
 export async function getAllAuthorSlugs(): Promise<string[]> {
   const query = buildQuery({
+    filters: { articles: publishedStory },
     fields: ["slug"],
     pagination: { pageSize: 200 },
   });
@@ -343,6 +346,7 @@ export const getTagBySlug = cache(async function getTagBySlug(
 /** All tag slugs — used by generateStaticParams */
 export async function getAllTagSlugs(): Promise<string[]> {
   const query = buildQuery({
+    filters: { articles: publishedStory },
     fields: ["slug"],
     pagination: { pageSize: 500 },
   });
@@ -379,6 +383,7 @@ export async function getSearchIndexArticles() {
 /** Global search index for categories */
 export async function getSearchIndexCategories() {
   const query = buildQuery({
+    filters: { articles: publishedStory },
     fields: ["name", "slug"],
     sort: ["name:asc"],
     pagination: { pageSize: 500 },
@@ -394,6 +399,7 @@ export async function getSearchIndexCategories() {
 /** Global search index for authors */
 export async function getSearchIndexAuthors() {
   const query = buildQuery({
+    filters: { articles: publishedStory },
     fields: ["name", "slug"],
     sort: ["name:asc"],
     pagination: { pageSize: 500 },
