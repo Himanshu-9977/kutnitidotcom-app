@@ -11,6 +11,7 @@
 //     LikeButton ONLY when a session exists \u2014 zero cost for guests.
 // =============================================================================
 
+import { SITE_URL } from "@/lib/constants";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getArticleBySlug, getAllArticleSlugs, toArticleFull, getRecommendedArticles, toArticleMeta } from "@/lib/strapi";
@@ -54,7 +55,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { slug } = await params;
     const rssArticle = getRssNewsBySlug(slug);
-    if (rssArticle) return { title: rssArticle.title, description: rssArticle.excerpt };
+    if (rssArticle) return getArticleMetadata(rssArticle);
     // React.cache deduplicates this with the call below — single Strapi fetch.
     const res = await getArticleBySlug(slug);
     if (!res.data.length) return {};
@@ -70,10 +71,16 @@ export default async function ArticlePage({ params }: PageProps) {
             <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
                 <Breadcrumbs items={[{ label: rssArticle.categoryName, href: `/category/${rssArticle.categorySlug}` }, { label: rssArticle.title }]} className="mb-8" />
                 <ArticleHeader article={rssArticle} authorAvatarUrl={null} />
-                <Separator className="my-12" />
+                {rssArticle.reel && <div className="mb-7 grid gap-3 border-b pb-5 text-sm">
+                  {!rssArticle.coverUrl.startsWith("/world-cup") && <p className="text-xs text-muted-foreground">
+                    File image ? <a className="underline" href={rssArticle.reel.credit.link}>{rssArticle.reel.credit.name}</a> ? <a className="underline" href={rssArticle.reel.credit.terms}>{rssArticle.reel.credit.license}</a> ? cropped
+                  </p>}
+                  {rssArticle.reel.sourceUrl && <a className="font-bold text-primary underline" href={rssArticle.reel.sourceUrl} target="_blank" rel="noreferrer">Source ? {rssArticle.reel.source} {rssArticle.reel.sourceDate} ?</a>}
+                  <p className="text-xs text-muted-foreground">{rssArticle.id <= -600 && "AI-assisted brief based on the linked reporting. "}The 10-second video uses illustrative imagery and text. It contains no footage of the event.</p>
+                </div>}
                 <ArticleContent content={rssArticle.content} />
                 <Separator className="my-12" />
-                <AuthorBio name={rssArticle.authorName} slug="rss" bio={rssArticle.authorBio} avatarUrl={null} />
+                <SocialShare url={`${SITE_URL}/${rssArticle.slug}`} title={rssArticle.title} />
             </article>
         );
     }
@@ -97,7 +104,7 @@ export default async function ArticlePage({ params }: PageProps) {
     const relatedArticles = relatedRes.data.map(toArticleMeta);
     const initialComments = commentsRes.data ?? [];
 
-    const articleUrl = `${process.env.NEXT_PUBLIC_SITE_URL || "https://kutnitidotcom.vercel.app"}/${article.slug}`;
+    const articleUrl = `${SITE_URL}/${article.slug}`;
 
     return (
         <>

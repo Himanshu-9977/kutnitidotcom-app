@@ -1,6 +1,7 @@
 "use server";
 
 import { getSearchIndexArticles, getSearchIndexCategories, getSearchIndexAuthors } from "@/lib/strapi/queries";
+import { rssNews } from "@/lib/rss-news";
 import { mergeCategoryList, normalizeCategory } from "@/lib/category-groups";
 
 export interface SearchIndexArticle {
@@ -29,6 +30,8 @@ export interface GlobalSearchIndex {
 }
 
 export async function getGlobalSearchIndex(): Promise<GlobalSearchIndex> {
+    const local = rssNews.map(({documentId, title, slug, categoryName}) =>
+        ({documentId, title, slug, category: {name: categoryName}}));
     try {
         const [articlesRes, categoriesRes, authorsRes] = await Promise.all([
             getSearchIndexArticles(),
@@ -39,14 +42,14 @@ export async function getGlobalSearchIndex(): Promise<GlobalSearchIndex> {
         return {
             // We manually map to ensure typescript gets the minimal subset we want, 
             // even if Strapi returned slightly more
-            articles: articlesRes.data.map((a) => ({
+            articles: [...local, ...articlesRes.data.map((a) => ({
                 documentId: a.documentId,
                 title: a.title,
                 slug: a.slug,
                 category: a.category
                     ? { name: normalizeCategory(a.category.name, a.category.slug ?? "").name }
                     : undefined,
-            })),
+            }))],
             categories: mergeCategoryList(categoriesRes.data.map((c) => ({
                 documentId: c.documentId,
                 name: c.name,
@@ -61,6 +64,6 @@ export async function getGlobalSearchIndex(): Promise<GlobalSearchIndex> {
     } catch (error) {
         console.error("Global search index fetch error:", error);
         // Return empty index on error rather than crashing the UI
-        return { articles: [], categories: [], authors: [] };
+        return { articles: local, categories: [], authors: [] };
     }
 }

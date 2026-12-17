@@ -1,6 +1,10 @@
 import type { ArticleFull, ArticleMeta } from "@/lib/types/strapi";
 
-const stories: ArticleFull[] = [
+import edition from "./edition.json";
+import archive from "./archive-reels.json";
+import photos from "./photos.json";
+
+const older: ArticleFull[] = [
   {
     id: -501,
     documentId: "technology-gpt-56-launch",
@@ -285,7 +289,32 @@ const stories: ArticleFull[] = [
   },
 ];
 
-export const rssNews: ArticleMeta[] = [...stories].sort(
+const fresh: ArticleFull[] = edition.map((item, index) => ({
+  id: item.id, documentId: item.slug, slug: item.slug, title: item.title, excerpt: item.excerpt,
+  content: item.content, categoryName: item.category, categorySlug: item.category.toLowerCase(),
+  coverUrl: "", coverAlt: "", readingTime: 1, featured: index === 0, tags: [],
+  authorName: "KUTNITI", authorSlug: "kutniti", authorAvatarUrl: null, authorBio: null,
+  publishedAt: item.publishedAt,
+  seo: null,
+}));
+
+const stories = [...fresh, ...older].map((story): ArticleFull => {
+  const item = [...edition, ...archive].find(entry => entry.id === story.id);
+  if (!item) return story;
+  const credit = photos[item.photo as keyof typeof photos];
+  const source = "url" in item ? String(item.url) : story.content.match(/\]\((https:\/\/[^)]+)\)/)?.[1];
+  return {
+    ...story, coverUrl: story.coverUrl || `/desk/${item.photo}.webp`, coverAlt: story.coverAlt || credit.alt,
+    reel: { short: item.short, first: item.first, second: item.second, source: item.source, sourceDate: "sourceDate" in item ? String(item.sourceDate) : undefined, sourceUrl: source, credit, video: `/reels/${-story.id}.mp4` },
+  };
+});
+
+export const rssNews: ArticleMeta[] = stories.map(story => {
+  const meta: Partial<ArticleFull> = {...story};
+  delete meta.content;
+  delete meta.seo;
+  return meta as ArticleMeta;
+}).sort(
   (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
 );
 export const getRssNewsByCategory = (slug: string) => rssNews.filter((story) => story.categorySlug === slug);

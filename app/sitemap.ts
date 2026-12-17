@@ -5,6 +5,7 @@
 // =============================================================================
 
 import type { MetadataRoute } from "next";
+import { rssNews } from "@/lib/rss-news";
 import { SITE_URL } from "@/lib/constants";
 import {
   getAllArticleSlugs,
@@ -78,5 +79,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.4,
   }));
 
-  return [...staticPages, ...articles, ...categories, ...authors, ...tags];
+  const local = rssNews.flatMap(story => [
+    { url: SITE_URL + "/" + story.slug, lastModified: story.publishedAt },
+    { url: SITE_URL + "/category/" + story.categorySlug },
+  ]);
+  return [...new Map([...staticPages, ...articles, ...categories, ...authors, ...tags, ...local]
+    .map(page => [page.url, page])).values()];
 }

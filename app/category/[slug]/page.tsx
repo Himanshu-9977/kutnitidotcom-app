@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const localArticles = getRssNewsByCategory(slug);
     if (localArticles.length > 0) {
         const name = localArticles[0].categoryName;
-        return { title: name, description: `Latest ${name} reporting and concise analysis from KUTNITI.` };
+        return { title: name, alternates: {canonical: "/category/"+slug}, description: `Latest ${name} reporting and concise analysis from KUTNITI.` };
     }
     const res = await getCategoryBySlug(slug);
     if (!res.data.length) return {};
@@ -70,14 +70,18 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
 
     if (rssArticles.length > 0) {
         const name = rssArticles[0].categoryName;
+        const cms = await getArticlesByCategory(slug, currentPage).catch(() => null);
+        const pageStories = [...new Map([...(cms?.data.map(toArticleMeta) ?? []), ...(currentPage === 1 ? rssArticles : [])]
+          .map(item => [item.slug,item])).values()].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
         return (
             <main>
                 <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
                     <Breadcrumbs items={[{ label: name }]} className="mb-8" />
                 </div>
-                <CategoryHeader name={name} description={`Latest ${name} reporting and concise analysis from KUTNITI.`} coverUrl="" articleCount={rssArticles.length} type="category" />
+                <CategoryHeader name={name} description={`Latest ${name} reporting and concise analysis from KUTNITI.`} coverUrl="" articleCount={rssArticles.length + (cms?.meta.pagination.total ?? 0)} type="category" />
                 <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-                    <ArticleList articles={rssArticles} title={`Latest ${name} News`} />
+                    <ArticleList articles={pageStories} title={`Latest ${name} News`} />
+                    {cms && cms.meta.pagination.pageCount > 1 && <Pagination currentPage={currentPage} totalPages={cms.meta.pagination.pageCount} baseUrl={`/category/${slug}`} />}
                 </div>
             </main>
         );

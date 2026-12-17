@@ -1,0 +1,149 @@
+{
+  "everest": {
+    "name": "Rdevany",
+    "alt": "Everest seen from Gokyo Ri in 2012",
+    "link": "https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "thamel": {
+    "name": "Saddam Hussain Ansari",
+    "alt": "Thamel after dark in Kathmandu",
+    "link": "https://commons.wikimedia.org/wiki/File:Thamel_at_Night_-_Kathmandu%2C_Nepal_%281%29.jpg",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "tatopani": {
+    "name": "Royonx",
+    "alt": "The Nepal–China border bridge near Kodari",
+    "link": "https://commons.wikimedia.org/wiki/File:Zangmu_frontiere.JPG",
+    "license": "CC0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "cricket": {
+    "name": "DarkFlames10",
+    "alt": "The TU cricket ground in Kirtipur in 2025",
+    "link": "https://commons.wikimedia.org/wiki/File:TU_Stadium_2025.jpg",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "diplomacy": {
+    "name": "Krish Dulal",
+    "alt": "Singha Durbar in Kathmandu",
+    "link": "https://commons.wikimedia.org/wiki/File:Simha_durbar.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "power": {
+    "name": "Ashishlohorung",
+    "alt": "Kathmandu illuminated during Tihar in 2013",
+    "link": "https://commons.wikimedia.org/wiki/File:Dipawali_2013_of_Kathmandu.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "energy": {
+    "name": "Lipiram",
+    "alt": "The tailrace channel at Kali Gandaki A",
+    "link": "https://commons.wikimedia.org/wiki/File:Kaligandaki_A_HPS_Tailrace_Channel.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "summit": {
+    "name": "Pavel Novak",
+    "alt": "Everest viewed from Kala Patthar",
+    "link": "https://commons.wikimedia.org/wiki/File:Everest_kalapatthar_crop.jpg",
+    "license": "CC BY-SA 2.5",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  "office": {
+    "name": "Krish Dulal",
+    "alt": "The Prime Minister’s Office in Kathmandu",
+    "link": "https://commons.wikimedia.org/wiki/File:Primeminister%27s_Office_01.jpg",
+    "license": "CC BY-SA 3.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "highway": {
+    "name": "Gerd Eichmann",
+    "alt": "Trucks along the Araniko Highway in 2014",
+    "link": "https://commons.wikimedia.org/wiki/File:Araniko_Highway-38-Kontrollpunkt-LKW-2014-gje.jpg",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "chip": {
+    "name": "Unsplash",
+    "alt": "Illustrative photograph",
+    "link": "https://images.unsplash.com/photo-1518770660439-4636190af475",
+    "license": "Unsplash License",
+    "terms": "https://unsplash.com/license"
+  },
+  "farm": {
+    "name": "Unsplash",
+    "alt": "Illustrative photograph",
+    "link": "https://images.unsplash.com/photo-1500382017468-9049fed747ef",
+    "license": "Unsplash License",
+    "terms": "https://unsplash.com/license"
+  },
+  "server": {
+    "name": "Unsplash",
+    "alt": "Illustrative photograph",
+    "link": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31",
+    "license": "Unsplash License",
+    "terms": "https://unsplash.com/license"
+  },
+  "phone": {
+    "name": "Unsplash",
+    "alt": "Illustrative photograph",
+    "link": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9",
+    "license": "Unsplash License",
+    "terms": "https://unsplash.com/license"
+  },
+  "space": {
+    "name": "Unsplash",
+    "alt": "Illustrative photograph",
+    "link": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa",
+    "license": "Unsplash License",
+    "terms": "https://unsplash.com/license"
+  },
+  "stock": {
+    "name": "Unsplash",
+    "alt": "Illustrative photograph",
+    "link": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3",
+    "license": "Unsplash License",
+    "terms": "https://unsplash.com/license"
+  },
+  "plane": {
+    "name": "Unsplash",
+    "alt": "Illustrative photograph",
+    "link": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05",
+    "license": "Unsplash License",
+    "terms": "https://unsplash.com/license"
+  },
+  "robot": {
+    "name": "Unsplash",
+    "alt": "Illustrative photograph",
+    "link": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e",
+    "license": "Unsplash License",
+    "terms": "https://unsplash.com/license"
+  },
+  "board": {
+    "name": "Unsplash",
+    "alt": "Illustrative photograph",
+    "link": "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
+    "license": "Unsplash License",
+    "terms": "https://unsplash.com/license"
+  },
+  "city": {
+    "name": "Unsplash",
+    "alt": "Illustrative photograph",
+    "link": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab",
+    "license": "Unsplash License",
+    "terms": "https://unsplash.com/license"
+  },
+  "football": {
+    "name": "Unsplash",
+    "alt": "Illustrative photograph",
+    "link": "https://images.unsplash.com/photo-1574629810360-7efbbe195018",
+    "license": "Unsplash License",
+    "terms": "https://unsplash.com/license"
+  }
+}

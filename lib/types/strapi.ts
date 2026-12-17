@@ -162,6 +162,16 @@ export interface Tag {
 // ---------------------------------------------------------------------------
 
 export interface ArticleMeta {
+  reel?: {
+    video: string;
+    short: string;
+    first: string;
+    second: string;
+    sourceUrl?: string;
+    sourceDate?: string;
+    source: string;
+    credit: { name: string; alt: string; license: string; link: string; terms: string };
+  };
   id: number;
   documentId: string;
   title: string;
