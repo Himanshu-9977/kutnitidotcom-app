@@ -63,7 +63,7 @@ export async function getGlobalSearchIndex(): Promise<GlobalSearchIndex> {
         };
     } catch (error) {
         console.error("Global search index fetch error:", error);
-        // Return empty index on error rather than crashing the UI
+        // Keep local articles searchable during CMS outages.
         return { articles: local, categories: [], authors: [] };
     }
 }

@@ -31,6 +31,13 @@ function buildQuery(params: Record<string, unknown>): string {
 // Article queries
 // ---------------------------------------------------------------------------
 
+// The seeded CMS records share this excerpt template and contain placeholder
+// copy. Filter before pagination so counts, detail pages and discovery agree.
+const publishedStory = {
+  publishedAt: { $notNull: true },
+  excerpt: { $notContainsi: "This is an excerpt for " },
+};
+
 const ARTICLE_POPULATE = {
   cover: { fields: ["url", "alternativeText", "width", "height", "formats"] },
   author: { fields: ["name", "slug"], populate: { avatar: { fields: ["url", "alternativeText"] } } },
@@ -45,7 +52,7 @@ export async function getHomepageArticles(): Promise<StrapiResponse<Article>> {
     populate: ARTICLE_POPULATE,
     sort: ["publishedAt:desc"],
     pagination: { pageSize: ARTICLES_PER_PAGE },
-    filters: { publishedAt: { $notNull: true } },
+    filters: { ...publishedStory },
   });
 
   return fetchCollection<Article>("/articles", {
@@ -62,7 +69,7 @@ export async function getFeaturedArticles(): Promise<StrapiResponse<Article>> {
     sort: ["publishedAt:desc"],
     filters: {
       featured: { $eq: true },
-      publishedAt: { $notNull: true },
+      ...publishedStory,
     },
     pagination: { pageSize: 10 },
   });
@@ -83,7 +90,7 @@ export async function getArticles(
     populate: ARTICLE_POPULATE,
     sort: ["publishedAt:desc"],
     pagination: { page, pageSize },
-    filters: { publishedAt: { $notNull: true } },
+    filters: { ...publishedStory },
   });
 
   return fetchCollection<Article>("/articles", {
@@ -100,7 +107,7 @@ export const getArticleBySlug = cache(async function getArticleBySlug(
 ): Promise<StrapiResponse<Article>> {
   const query = buildQuery({
     populate: ARTICLE_POPULATE,
-    filters: { slug: { $eq: slug } },
+    filters: { ...publishedStory, slug: { $eq: slug } },
   });
 
   return fetchCollection<Article>("/articles", {
@@ -114,7 +121,7 @@ export const getArticleBySlug = cache(async function getArticleBySlug(
 export async function getAllArticleSlugs(): Promise<string[]> {
   const query = buildQuery({
     fields: ["slug"],
-    filters: { publishedAt: { $notNull: true } },
+    filters: { ...publishedStory },
     pagination: { pageSize: 1000 },
   });
 
@@ -142,7 +149,7 @@ export async function getArticlesByCategory(
     pagination: { page, pageSize: ARTICLES_PER_PAGE },
     filters: {
       category: { slug: { $in: getCategoryQuerySlugs(categorySlug) } },
-      publishedAt: { $notNull: true },
+      ...publishedStory,
     },
   });
 
@@ -165,7 +172,7 @@ export async function getRecommendedArticles(
     filters: {
       slug: { $ne: currentSlug },
       category: { slug: { $in: getCategoryQuerySlugs(categorySlug) } },
-      publishedAt: { $notNull: true },
+      ...publishedStory,
     },
   });
 
@@ -187,7 +194,7 @@ export async function getArticlesByAuthor(
     pagination: { page, pageSize: ARTICLES_PER_PAGE },
     filters: {
       author: { slug: { $eq: authorSlug } },
-      publishedAt: { $notNull: true },
+      ...publishedStory,
     },
   });
 
@@ -209,7 +216,7 @@ export async function getArticlesByTag(
     pagination: { page, pageSize: ARTICLES_PER_PAGE },
     filters: {
       tags: { slug: { $eq: tagSlug } },
-      publishedAt: { $notNull: true },
+      ...publishedStory,
     },
   });
 
@@ -358,7 +365,7 @@ export async function getSearchIndexArticles() {
     sort: ["publishedAt:desc"],
     pagination: { pageSize: 1000 },
     filters: {
-      publishedAt: { $notNull: true },
+      ...publishedStory,
     },
   });
 
