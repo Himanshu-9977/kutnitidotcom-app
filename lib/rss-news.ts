@@ -309,12 +309,14 @@ const stories = [...fresh, ...older].map((story): ArticleFull => {
   };
 });
 
-export const rssNews: ArticleMeta[] = stories.map(story => {
-  const meta: Partial<ArticleFull> = {...story};
-  delete meta.content;
-  delete meta.seo;
-  return meta as ArticleMeta;
-}).sort(
+function listing(story: ArticleFull): ArticleMeta {
+  const { id, documentId, slug, title, excerpt, coverUrl, coverAlt, readingTime,
+    featured, authorName, authorSlug, categoryName, categorySlug, tags, publishedAt, reel } = story;
+  return { id, documentId, slug, title, excerpt, coverUrl, coverAlt, readingTime,
+    featured, authorName, authorSlug, categoryName, categorySlug, tags, publishedAt, reel };
+}
+
+export const rssNews: ArticleMeta[] = stories.map(listing).sort(
   (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
 );
 export const getRssNewsByCategory = (slug: string) => rssNews.filter((story) => story.categorySlug === slug);

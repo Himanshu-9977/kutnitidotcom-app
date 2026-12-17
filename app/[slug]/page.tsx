@@ -97,7 +97,7 @@ export default async function ArticlePage({ params }: PageProps) {
     // Fetch related articles, like count, and initial comments in parallel.
     // All three are ISR-cached \u2014 zero edge requests per visitor within the window.
     const [relatedRes, initialLikes, commentsRes] = await Promise.all([
-        getRecommendedArticles(slug, article.categorySlug),
+        getRecommendedArticles(slug, article.categorySlug).catch(() => ({data: []})),
         getLikeCount(article.documentId),
         getComments(article.documentId),
     ]);
