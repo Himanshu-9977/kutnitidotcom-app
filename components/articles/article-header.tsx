@@ -1,3 +1,4 @@
+import { ReelButton } from "@/components/reels";
 // =============================================================================
 // Article Header Component
 // Large article page header with title, metadata, and cover image
@@ -17,7 +18,7 @@ interface ArticleHeaderProps {
 
 export function ArticleHeader({ article }: ArticleHeaderProps) {
     return (
-        <header className="border-b border-border pb-8 sm:pb-10">
+        <header className="pb-5">
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                 <Link prefetch={false} href={`/category/${article.categorySlug}`}>
                     <Badge variant="outline" className="rounded-sm border-accent/35 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
@@ -27,7 +28,7 @@ export function ArticleHeader({ article }: ArticleHeaderProps) {
                 <span aria-hidden="true">•</span>
                 <time dateTime={article.publishedAt}>
                     {new Date(article.publishedAt).toLocaleDateString("en-US", {
-                        month: "short",
+                        timeZone: "Asia/Kathmandu", month: "short",
                         day: "numeric",
                         year: "numeric",
                     })}
@@ -41,7 +42,7 @@ export function ArticleHeader({ article }: ArticleHeaderProps) {
                 )}
             </div>
 
-            <h1 className="mt-5 text-balance font-serif text-4xl font-black leading-[1.04] tracking-[-0.035em] text-foreground sm:text-6xl lg:text-7xl">
+            <h1 className="mt-5 text-balance font-serif text-4xl font-black leading-[1.04] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-6xl">
                 {article.title}
             </h1>
 
@@ -50,6 +51,8 @@ export function ArticleHeader({ article }: ArticleHeaderProps) {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-4 text-sm">
+                <ReelButton article={article} />
+                {article.reel ? <span>By {article.authorName}</span> : <>
                 <Link prefetch={false}
                     href={`/authors/${article.authorSlug}`}
                     className="font-bold text-foreground transition-colors hover:text-accent"
@@ -63,7 +66,8 @@ export function ArticleHeader({ article }: ArticleHeaderProps) {
                         </Link>
                     ))}
                 </div>}
-            </div>
+            </>}
+                </div>
 
             {article.coverUrl && (
                 <div className="relative mt-8 aspect-video w-full overflow-hidden border border-border bg-muted">

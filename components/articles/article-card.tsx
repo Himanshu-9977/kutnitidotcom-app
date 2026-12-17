@@ -1,3 +1,4 @@
+import { ReelButton } from "@/components/reels";
 // =============================================================================
 // Article Card
 // Reusable card component used in grids and lists across the site.
@@ -64,7 +65,9 @@ export function ArticleCard({ article }: ArticleCardProps) {
                     {article.excerpt}
                 </p>
                 <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-                    <Link
+                    <ReelButton article={article} />
+                {article.reel ? <span>By {article.authorName}</span> : <>
+                <Link
                         href={`/authors/${article.authorSlug}`}
                         prefetch={false}
                         className="text-xs font-bold uppercase tracking-[0.12em] text-foreground transition-colors hover:text-accent"
@@ -80,6 +83,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
                             #{article.tags[0].name}
                         </Link>
                     )}
+                </>}
                 </div>
             </div>
         </article>

@@ -23,12 +23,12 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
     return (
         <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="lg:hidden">
+                <Button variant="ghost" size="icon" className="flex">
                     <Menu className="h-5 w-5" />
                     <span className="sr-only">Toggle menu</span>
                 </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[300px] sm:w-[400px] text-center">
+            <SheetContent side="left" className="w-[300px] sm:w-[400px] text-center overflow-y-auto">
                 <SheetHeader>
                     <SheetTitle className="flex flex-col items-center gap-2 text-primary">
                         <KutnitiLogo className="size-16" />
@@ -44,6 +44,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
                         Home
                     </Link>
 
+                    <Link href="/#reels" onClick={() => setOpen(false)}>10-Second Reels</Link>
                     {categories.length > 0 && (
                         <>
                             <div className="pt-4">

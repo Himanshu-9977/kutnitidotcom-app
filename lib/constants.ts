@@ -6,7 +6,9 @@
 export const SITE_NAME = "KUTNITI";
 export const SITE_DESCRIPTION =
   "Source-backed reporting and analysis on Nepal's policy, economy, technology and regional affairs.";
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://localhost:3000";
+const configuredSite = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+export const SITE_URL = !configuredSite || configuredSite.endsWith(".vercel.app")
+  ? "https://www.kutniti.com" : configuredSite;
 
 // Strapi CMS
 export const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL ?? process.env.STRAPI_URL ?? "http://localhost:1337";

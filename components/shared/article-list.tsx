@@ -1,3 +1,4 @@
+import { ReelButton } from "@/components/reels";
 // =============================================================================
 // Article List
 // Vertical list of articles with optional pagination
@@ -127,7 +128,9 @@ export function ArticleList({
                             </p>
 
                             <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
-                                <Link
+                                <ReelButton article={article} />
+                {article.reel ? <span>By {article.authorName}</span> : <>
+                <Link
                                     href={`/authors/${article.authorSlug}`}
                                     prefetch={false}
                                     className="font-semibold text-foreground transition-colors hover:text-accent"
@@ -144,7 +147,8 @@ export function ArticleList({
                                         #{tag.name}
                                     </Link>
                                 ))}
-                            </div>
+                            </>}
+                </div>
                         </div>
                     </article>
                 ))}

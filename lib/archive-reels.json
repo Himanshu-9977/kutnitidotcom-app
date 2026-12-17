@@ -1,0 +1,130 @@
+[
+  {
+    "id": -501,
+    "photo": "server",
+    "source": "OpenAI",
+    "short": "Three models for different workloads",
+    "first": "The release spans three model sizes.",
+    "second": "The trade-off is speed, cost and capability."
+  },
+  {
+    "id": -502,
+    "photo": "phone",
+    "source": "OpenAI",
+    "short": "Talking to AI",
+    "first": "Voice systems have to follow interruptions.",
+    "second": "Multilingual conversations put that skill to the test."
+  },
+  {
+    "id": -503,
+    "photo": "chip",
+    "source": "IEEE Spectrum",
+    "short": "Rethinking radio chips",
+    "first": "Engineers used AI to design radio circuits.",
+    "second": "Physical tests showed unusual layouts could work."
+  },
+  {
+    "id": -504,
+    "photo": "board",
+    "source": "IEEE Spectrum",
+    "short": "A transistor that fires",
+    "first": "A wiring error led to an artificial neuron.",
+    "second": "A floating terminal let charge build up and discharge."
+  },
+  {
+    "id": -505,
+    "photo": "space",
+    "source": "Ars Technica",
+    "short": "Chasing Swift",
+    "first": "A rescue mission set out to reach NASA’s Swift telescope.",
+    "second": "The goal was to raise its orbit."
+  },
+  {
+    "id": -101,
+    "photo": "farm",
+    "source": "RSS via Radio Nepal",
+    "short": "Dairy payments",
+    "first": "Nepali lawmakers raised concerns about dairy payments.",
+    "second": "They urged timely payments to farmers."
+  },
+  {
+    "id": -102,
+    "photo": "robot",
+    "source": "RSS via Radio Nepal",
+    "short": "Robotics in Geneva",
+    "first": "A Nepali team joined the AI for Good summit.",
+    "second": "Students competed in a youth robotics challenge."
+  },
+  {
+    "id": -201,
+    "photo": "city",
+    "source": "RSS international desk",
+    "short": "Diplomacy in Switzerland",
+    "first": "US and Iranian talks moved into working groups.",
+    "second": "Mediators sought to narrow differences."
+  },
+  {
+    "id": -202,
+    "photo": "city",
+    "source": "RSS international desk",
+    "short": "Civilian protection",
+    "first": "The EU and UN called for action on wartime sexual violence.",
+    "second": "The appeal focused on protection and accountability."
+  },
+  {
+    "id": -301,
+    "photo": "office",
+    "source": "Onlinekhabar",
+    "short": "Tracking government promises",
+    "first": "A proposed unit would track national commitments.",
+    "second": "It would coordinate work across ministries."
+  },
+  {
+    "id": -302,
+    "photo": "diplomacy",
+    "source": "Onlinekhabar",
+    "short": "Passport printing dispute",
+    "first": "A parliamentary panel took up passport printing.",
+    "second": "It called ministry and passport officials for answers."
+  },
+  {
+    "id": -303,
+    "photo": "stock",
+    "source": "Onlinekhabar",
+    "short": "A six-month low",
+    "first": "Nepal’s share index fell to a six-month low in July.",
+    "second": "Policy announcements had yet to lift confidence."
+  },
+  {
+    "id": -304,
+    "photo": "plane",
+    "source": "Onlinekhabar",
+    "short": "Labour recruitment",
+    "first": "Labour authorities flagged 159 recruitment firms.",
+    "second": "They cited departures through India without approval."
+  },
+  {
+    "id": -305,
+    "photo": "farm",
+    "source": "Onlinekhabar",
+    "short": "Pensions for farmers",
+    "first": "Nepal announced plans for a farmer pension.",
+    "second": "The proposed scheme would rely on contributions."
+  },
+  {
+    "id": -306,
+    "photo": "cricket",
+    "source": "Onlinekhabar",
+    "short": "Nepal’s young cricketers",
+    "first": "Nepal won two matches in a row.",
+    "second": "That put the under-19 women closer to the quarterfinals."
+  },
+  {
+    "id": -400,
+    "photo": "football",
+    "source": "KUTNITI analysis",
+    "short": "World Cup tactics",
+    "first": "What set the four semifinalists apart?",
+    "second": "Our preview looked at possession, space and finishing."
+  }
+]

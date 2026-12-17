@@ -9,6 +9,7 @@ import { BackToTop } from "@/components/shared/back-to-top"
 import { Toaster } from "@/components/ui/sonner"
 import { getDefaultMetadata } from "@/lib/seo"
 import "./globals.css"
+import "./edition.css"
 import { auth } from "@/auth"
 
 const _inter = Inter({ subsets: ["latin"], variable: "--font-inter" })

@@ -4,7 +4,7 @@
 // Avoids Vercel Image Optimization billing entirely.
 // =============================================================================
 
-import { CLOUDINARY_CLOUD_NAME } from "@/lib/constants";
+import { SITE_URL, CLOUDINARY_CLOUD_NAME } from "@/lib/constants";
 
 interface CloudinaryLoaderParams {
   src: string;
@@ -64,6 +64,7 @@ export function cloudinaryUrl(
   src: string,
   transforms: string = "w_1200,q_80,f_auto"
 ): string {
+  if (src.startsWith("/")) return new URL(src, SITE_URL).href;
   if (src.includes("res.cloudinary.com")) {
     return src.replace("/upload/", `/upload/${transforms}/`);
   }
