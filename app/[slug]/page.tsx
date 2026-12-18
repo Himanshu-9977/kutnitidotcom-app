@@ -76,7 +76,7 @@ export default async function ArticlePage({ params }: PageProps) {
                     File image ? <a className="underline" href={rssArticle.reel.credit.link}>{rssArticle.reel.credit.name}</a> ? <a className="underline" href={rssArticle.reel.credit.terms}>{rssArticle.reel.credit.license}</a> ? cropped
                   </p>}
                   {rssArticle.reel.sourceUrl && <a className="font-bold text-primary underline" href={rssArticle.reel.sourceUrl} target="_blank" rel="noreferrer">Source ? {rssArticle.reel.source} {rssArticle.reel.sourceDate} ?</a>}
-                  <p className="text-xs text-muted-foreground">{rssArticle.id <= -600 && "AI-assisted brief based on the linked reporting. "}The 10-second video uses illustrative imagery and text. It contains no footage of the event.</p>
+                  <p className="text-xs text-muted-foreground">{rssArticle.id <= -600 && "AI-assisted brief based on the linked reporting. "}This reel uses illustrative imagery and text. It contains no footage of the event.</p>
                 </div>}
                 <ArticleContent content={rssArticle.content} />
                 <Separator className="my-12" />

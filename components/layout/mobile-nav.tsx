@@ -44,7 +44,7 @@ export function MobileNav({ categories = [] }: MobileNavProps) {
                         Home
                     </Link>
 
-                    <Link href="/#reels" onClick={() => setOpen(false)}>10-Second Reels</Link>
+                    <Link href="/#reels" onClick={() => setOpen(false)}>Reels</Link>
                     {categories.length > 0 && (
                         <>
                             <div className="pt-4">
