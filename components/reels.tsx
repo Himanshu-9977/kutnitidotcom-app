@@ -49,11 +49,11 @@ export function ReelButton({ article, variant = "line", playlist }: {
   function move(step: number) { setOffset(i => (i+step+count)%count); }
   const image = variant === "thumb" || variant === "tile";
   return <>
-    <button type="button" className={"reel-trigger "+variant} aria-label={"Play 10-second summary of "+article.title}
+    <button type="button" className={"reel-trigger "+variant} aria-label={"Play reel for "+article.title}
       onClick={() => { setOffset(playlist ? playlist.findIndex(item => item.slug === article.slug) : 0); setOpen(true); }}>
       {image && <Image src={article.coverUrl || "/kutniti-logo-circle.png"} alt="" fill sizes="(max-width:600px) 45vw, 230px" className="object-cover"/>}
       <span className="play-symbol"><Play fill="currentColor" size={variant === "tile" ? 15 : 11}/></span>
-      <span className="duration">{variant === "line" ? "Watch 10s" : "0:10"}</span>
+      <span className="duration">{variant === "line" ? "Watch reel" : "0:10"}</span>
       {variant === "tile" && <span className="tile-title"><small>{article.categoryName}</small>{article.reel?.short || article.title}</span>}
     </button>
     <Dialog open={open} onOpenChange={setOpen}>
@@ -80,9 +80,9 @@ export function ReelRail({stories}:{stories:ArticleMeta[]}) {
     const end = row.scrollWidth - row.clientWidth;
     row.scrollTo({left:dir>0 && row.scrollLeft>=end-2 ? 0 : dir<0 && row.scrollLeft<2 ? end : row.scrollLeft+dir*row.clientWidth*.85,behavior:"smooth"});
   }
-  return <section className="rail" id="reels" aria-label="Video briefs">
+  return <section className="rail" id="reels" aria-label="Reels">
     <div className="strip-title">
-      <Clapperboard size={24}/><h2>10-Second Reels</h2>
+      <Clapperboard size={24}/><h2>Reels</h2>
       <div className="ml-auto flex gap-2">
         <button aria-label="Scroll reels left" onClick={()=>slide(-1)}><ChevronLeft size={18}/></button>
         <button aria-label="Scroll reels right" onClick={()=>slide(1)}><ChevronRight size={18}/></button>
